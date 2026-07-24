@@ -34,6 +34,20 @@ Its better to use your custom GenericJackson2JsonRedisSerializer configuration, 
 
 First time using the redis i was not ware about this property of the redis and default jdk serializer i didnt knew about the underlying implication of it and faced SerializationException at runtime which i faced first time ever.
 
+## How I debugged it
+
+Started reading the stack trace.
+
+Found SerializationException.
+
+Checked Spring Redis configuration.
+
+Discovered RedisTemplate was using JDK serialization.
+
+Configured GenericJackson2JsonRedisSerializer.
+
+Issue resolved.
+
 # Conclusion
 
 I prefer using Json to store data in the redis rather than raw binary data its clean and easier to access and update.
